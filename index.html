@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailing automatizado · Postventa BYD Autotian</title>
+<style>
+  /* ====== CONFIGURACIÓN: pegá acá los links "Publicar en la web" (formato CSV) ====== */
+</style>
+<script>
+  window.REPORTE_CONFIG = {
+    // Pestaña "Resumen" publicada como CSV
+    CSV_RESUMEN:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vSji1Z4tceeTkuJb9kBupLDVpIDmzmqGDcOknIQEwx8m8jE0mDAkRvnefOPsWzCmuV9s3BVJkNSRzCs/pub?gid=1854368879&single=true&output=csv",
+    // Pestaña "Web_Familias" publicada como CSV
+    CSV_FAMILIAS: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSji1Z4tceeTkuJb9kBupLDVpIDmzmqGDcOknIQEwx8m8jE0mDAkRvnefOPsWzCmuV9s3BVJkNSRzCs/pub?gid=1014537746&single=true&output=csv",
+    // Modelos que se van a sumar al circuito de Mail 1 (editá esta lista cuando cambie)
+    PROXIMOS: ["Mail 1 – Seal 5", "Mail 1 – Ti7"]
+  };
+</script>
+<style>
+  :root{
+    --fg:#1d1d1f; --muted:#6b6b70; --line:#e4e4e7; --panel:#fafafa; --bg:#fff;
+    --c1:#2F6FDE; --c2:#E8853A; --c3:#8FB0EE; --muted-bar:#C9CDD3; --bad:#D64545;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --fg:#ececef; --muted:#a1a1a8; --line:#34343a; --panel:#1c1c20; --bg:#121214; --muted-bar:#55585e; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:20px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;margin:0}
+  .sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .lead{font-size:18px;margin:12px 0 0;max-width:66ch}
+  .lead b{font-weight:600;font-variant-numeric:tabular-nums}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .kl{font-size:12px;color:var(--muted)}
+  .kv{font-family:Georgia,serif;font-size:30px;margin:4px 0;font-variant-numeric:tabular-nums}
+  .kn{font-size:12px;color:var(--muted)}
+  h2{font-size:17px;font-weight:600;margin:0 0 4px}
+  .hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+  .chart{position:relative}
+  .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--muted);white-space:nowrap;z-index:5;display:none;line-height:1.5}
+  .tip strong{color:var(--fg)}
+  .seglg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12px;color:var(--muted)}
+  .seglg b{color:var(--fg)}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:12px;color:var(--muted);font-weight:600}
+  tr.tot td{font-weight:700;border-top:1px solid var(--muted);border-bottom:none}
+  .next ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+  .tag{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-right:6px}
+  details summary{cursor:pointer;color:var(--muted);font-size:13px}
+  details ul{color:var(--muted);font-size:13px;line-height:1.55;padding-left:1.2em}
+  .err{color:var(--bad);font-size:14px}
+  .loading{color:var(--muted)}
+  svg text{font-family:inherit}
+
+  /* ====== Impresión / PDF en una hoja A4 ====== */
+  @page{size:A4;margin:11mm 12mm}
+  @media print{
+    :root{--fg:#1d1d1f;--muted:#666;--line:#e2e2e2;--panel:#fafafa;--bg:#fff;--muted-bar:#C9CDD3}
+    body{font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap{max-width:none;padding:0;gap:6px}
+    .btn,.no-print{display:none!important}
+    h1{font-size:16pt} .sub{font-size:7.5pt;margin-top:1px} .lead{font-size:9pt;margin-top:2px} .top{gap:0}
+    .kpis{grid-template-columns:repeat(5,1fr);gap:6px}
+    .card{padding:6px 9px;border-radius:6px;break-inside:avoid}
+    .kv{font-size:13pt;margin:0} .kl,.kn{font-size:7pt}
+    h2{font-size:10pt} .hint{font-size:7pt;margin-bottom:4px} .legend{font-size:7pt;margin-bottom:3px}
+    .two{grid-template-columns:1fr 1fr;gap:8px}
+    table{font-size:7pt} th,td{padding:1.6px 5px} th{font-size:6.5pt}
+    .seglg{font-size:7.5pt;margin-top:5px}
+    details{display:block} details>summary{display:none} details ul{font-size:6.5pt;margin:0;line-height:1.35}
+    .next{margin-top:8px!important;padding-top:6px!important} .tag{font-size:6.5pt}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Mailing automatizado · Postventa BYD Autotian</h1>
+      <p class="sub" id="periodo">Circuito de mails enviados por EnvíaloSimple</p>
+    </div>
+    <button class="btn" id="btn-pdf" type="button">Descargar PDF (A4)</button>
+  </header>
+  <p class="lead" id="lead"><span class="loading">Cargando datos de la planilla…</span></p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2>Apertura y clic por mail</h2>
+    <p class="hint">Porcentaje de envíos en los que el cliente abrió el mail y en los que hizo al menos un clic.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>% abrieron</span><span><i class="sw" style="background:var(--c2)"></i>% hicieron clic</span></div>
+    <div class="chart" id="chart-mails"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Respuesta por familia de modelo</h2>
+      <p class="hint">Porcentaje de clientes de cada familia que abrió algún mail o hizo clic.</p>
+      <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>% clientes que abrieron</span><span><i class="sw" style="background:var(--c2)"></i>% clientes con clic</span></div>
+      <div class="chart" id="chart-familias"></div>
+    </section>
+    <section class="card">
+      <h2>Nivel de interacción de los clientes</h2>
+      <p class="hint">Cada cliente según su mejor respuesta en todo el circuito.</p>
+      <div class="chart" id="chart-seg"></div>
+      <div class="next" style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
+        <h2>Próximas incorporaciones</h2>
+        <p class="hint">Modelos que estamos por sumar al circuito de Mail 1 (bienvenida por modelo).</p>
+        <ul id="proximos"></ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Detalle por mail</h2>
+    <p class="hint">Mail 1 es la bienvenida por modelo; Mail 2 y Mail 3 son las encuestas.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Mail</th><th>Enviados</th><th>Abrieron</th><th>% apertura</th><th>Con clic</th><th>% clic</th><th>Rebotes</th><th>Último envío</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details open>
+    <summary>Cómo leer estos números</summary>
+    <ul>
+      <li><b>% apertura</b>: envíos en los que el cliente abrió el mail, sobre el total de envíos. <b>% clic</b>: envíos con al menos un clic, sobre el total de envíos. Se cuentan personas, no aperturas o clics repetidos.</li>
+      <li>Las aperturas son aproximadas: Gmail y otros clientes de correo descargan las imágenes automáticamente y pueden contar como apertura. Se excluyen las entregas internas de Autotian.</li>
+      <li id="fuente">Fuente: planilla «Mail Automatizado AC» (EnvíaloSimple), se lee en vivo cada vez que se abre esta página.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function(){
+  const CFG = window.REPORTE_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // ---------- utilidades ----------
+  function parseCSV(text){
+    const rows=[]; let row=[], cell='', q=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(q){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=ch; }
+      else if(ch==='"') q=true;
+      else if(ch===','){ row.push(cell); cell=''; }
+      else if(ch==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; }
+      else if(ch!=='\r') cell+=ch;
+    }
+    if(cell!==''||row.length){ row.push(cell); rows.push(row); }
+    return rows;
+  }
+  const int = (s) => { const n=parseInt(String(s??'').replace(/[^\d-]/g,''),10); return isNaN(n)?0:n; };
+  const pct = (a,b) => b ? Math.round(a/b*1000)/10 : 0;
+  const fp = (v) => v.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+  const fi = (v) => v.toLocaleString('es-AR');
+  function toISO(s){ s=String(s||'').trim(); let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return m[1]+'-'+m[2]+'-'+m[3];
+    m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'); return ''; }
+  const fd = (iso) => iso ? iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4) : '—';
+  const title = (s) => s.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  function el(tag, attrs, text){ const e=document.createElement(tag); if(attrs) for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; return e; }
+  function sv(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; return e; }
+  async function getCSV(url){
+    const sep = url.includes('?') ? '&' : '?';
+    const r = await fetch(url + sep + '_ts=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return parseCSV(await r.text());
+  }
+  function idx(header, ...names){ const h=header.map(x=>x.trim().toLowerCase()); for(const n of names){ const i=h.findIndex(x=>x.startsWith(n.toLowerCase())); if(i>=0) return i; } return -1; }
+
+  // ---------- gráficos ----------
+  function bars(container, rows, label, series, tipFn, aria){
+    container.replaceChildren();
+    const P = window.matchMedia && window.matchMedia('print').matches;
+    const W = P ? (container.closest('.two') ? 340 : 700) : Math.max(260, container.clientWidth || 600);
+    const barH=P?7:13, gap=P?1:3, labelH=P?13:20, gG=P?4:14, valW=P?44:60, fL=P?9:13, fV=P?8:12;
+    const LW = P ? (container.closest('.two') ? 66 : 150) : 0;   // en impresión la etiqueta va a la izquierda
+    const top = P ? 2 : labelH;
+    const gH = top + series.length*(barH+gap) + gG;
+    const max = Math.max(1, ...rows.flatMap(r => series.map(s => r[s.key])));
+    const x = v => v/max*(W-valW-LW);
+    const svg = sv('svg',{viewBox:`0 0 ${W} ${rows.length*gH}`,role:'img','aria-label':aria}); svg.style.cssText='display:block;width:100%;height:auto;overflow:visible';
+    const tip = el('div',{class:'tip'});
+    rows.forEach((r,i)=>{
+      const g = sv('g',{transform:`translate(0,${i*gH})`});
+      g.appendChild(sv('text',{y:P ? top+barH+2 : labelH-5,'font-size':fL,fill:'currentColor'}, r[label]));
+      series.forEach((s,j)=>{
+        const y = top + j*(barH+gap);
+        const rect = sv('rect',{x:LW,y,height:barH,rx:2,width:Math.max(1,x(r[s.key]))}); rect.style.fill=s.color; g.appendChild(rect);
+        const t = sv('text',{x:LW+x(r[s.key])+5,y:y+barH-1,'font-size':fV}, fp(r[s.key])); t.style.fill='var(--muted)'; g.appendChild(t);
+      });
+      const hit = sv('rect',{x:0,y:0,width:W,height:gH-gG/2,fill:'transparent'});
+      hit.addEventListener('pointermove', ev=>{
+        const b = container.getBoundingClientRect();
+        tip.replaceChildren(el('strong',null,r[label]), ...tipFn(r).map(l=>el('div',null,l)));
+        tip.style.display='block';
+        const mx=ev.clientX-b.left, my=ev.clientY-b.top;
+        tip.style.left = Math.max(0, Math.min(mx+14, W-tip.offsetWidth))+'px'; tip.style.top=(my+14)+'px';
+      });
+      hit.addEventListener('pointerleave', ()=> tip.style.display='none');
+      g.appendChild(hit); svg.appendChild(g);
+    });
+    container.append(svg, tip);
+  }
+
+  function segBar(container, segs){
+    container.replaceChildren();
+    const total = segs.reduce((a,s)=>a+s.n,0) || 1;
+    const P = window.matchMedia && window.matchMedia('print').matches;
+    const W = P ? 340 : Math.max(260, container.clientWidth || 400), H=P?20:34;
+    const svg = sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none',role:'img','aria-label':'Barra apilada con la cantidad de clientes según su nivel de interacción.'}); svg.style.cssText='display:block;width:100%;height:'+H+'px';
+    const tip = el('div',{class:'tip'});
+    let acc=0;
+    segs.forEach(s=>{
+      const w = s.n/total*W;
+      const r = sv('rect',{x:acc,y:0,width:Math.max(0,w-2),height:H,rx:2}); r.style.fill=s.color;
+      r.addEventListener('pointermove', ev=>{
+        const b=container.getBoundingClientRect();
+        tip.replaceChildren(el('strong',null,s.name), el('div',null, fi(s.n)+' clientes ('+fp(pct(s.n,total))+')'));
+        tip.style.display='block';
+        tip.style.left=Math.max(0,Math.min(ev.clientX-b.left+14, W-tip.offsetWidth))+'px'; tip.style.top=(ev.clientY-b.top+14)+'px';
+      });
+      r.addEventListener('pointerleave', ()=> tip.style.display='none');
+      svg.appendChild(r); acc+=w;
+    });
+    const lg = el('div',{class:'seglg'});
+    segs.forEach(s=>{
+      const sp=el('span'); const sw=el('i',{class:'sw'}); sw.style.background=s.color;
+      sp.append(sw, s.name+' ', el('b',null,fi(s.n)), ' ('+fp(pct(s.n,total))+')'); lg.appendChild(sp);
+    });
+    container.append(svg, tip, lg);
+  }
+
+  // ---------- render ----------
+  let STATE=null;
+  function render(){
+    if(!STATE) return;
+    const {mails, fams, actualizado} = STATE;
+    const env=mails.reduce((a,m)=>a+m.enviados,0), ab=mails.reduce((a,m)=>a+m.abrieron,0),
+          ck=mails.reduce((a,m)=>a+m.clickearon,0), rb=mails.reduce((a,m)=>a+m.rebotes,0);
+    const cli=fams.reduce((a,f)=>a+f.clientes,0);
+    const sinInt=fams.reduce((a,f)=>a+f.sin+f.rebotaron,0), inter=cli-sinInt;
+    const d1=mails.map(m=>m.primer).filter(Boolean).sort()[0], d2=mails.map(m=>m.ultimo).filter(Boolean).sort().pop();
+    const cand=mails.filter(m=>m.enviados>=10).sort((a,b)=>b.pa-a.pa)[0];
+
+    $('periodo').textContent = 'Circuito de mails enviados por EnvíaloSimple · del '+fd(d1)+' al '+fd(d2) + (actualizado ? ' · '+actualizado : '');
+    const lead=$('lead'); lead.replaceChildren('Se hicieron ', el('b',null,fi(env)), ' envíos a ', el('b',null,fi(cli)),
+      ' clientes: el ', el('b',null,fp(pct(ab,env))), ' de los envíos se abrió y el ', el('b',null,fp(pct(ck,env))), ' terminó en un clic.');
+    if(cand) lead.append(' El mail con mejor apertura es «', el('b',null,cand.mail), '», con ', el('b',null,fp(cand.pa)), '.');
+
+    const k=$('kpis'); k.replaceChildren();
+    [['Envíos realizados',fi(env),'a '+fi(cli)+' clientes suscriptos'],
+     ['Tasa de apertura',fp(pct(ab,env)),fi(ab)+' envíos abiertos'],
+     ['Tasa de clic',fp(pct(ck,env)),fi(ck)+' envíos con clic'],
+     ['Clientes que interactuaron',fp(pct(inter,cli)),fi(inter)+' abrieron al menos un mail'],
+     ['Rebotes',fi(rb),fp(pct(rb,env))+' de los envíos']].forEach(([l,v,n])=>{
+       const c=el('div',{class:'card'}); c.append(el('div',{class:'kl'},l), el('div',{class:'kv'},v), el('div',{class:'kn'},n)); k.appendChild(c);
+    });
+
+    bars($('chart-mails'), mails, 'mail',
+      [{key:'pa',color:'var(--c1)'},{key:'pc',color:'var(--c2)'}],
+      r=>['Enviados: '+fi(r.enviados),'Abrieron: '+fi(r.abrieron)+' ('+fp(r.pa)+')','Con clic: '+fi(r.clickearon)+' ('+fp(r.pc)+')','Rebotes: '+fi(r.rebotes),'Envíos: '+fd(r.primer)+' – '+fd(r.ultimo)],
+      'Barras horizontales con el porcentaje de apertura y de clic de cada mail.');
+    bars($('chart-familias'), fams, 'familia',
+      [{key:'pa',color:'var(--c1)'},{key:'pc',color:'var(--c2)'}],
+      r=>['Clientes: '+fi(r.clientes),'Abrieron: '+fi(r.abrieron)+' ('+fp(r.pa)+')','Con clic: '+fi(r.clickearon)+' ('+fp(r.pc)+')'],
+      'Barras horizontales con el porcentaje de clientes de cada familia que abrió algún mail y que hizo clic.');
+    segBar($('chart-seg'), [
+      {name:'Hizo clic', n:fams.reduce((a,f)=>a+f.clickearon,0), color:'var(--c1)'},
+      {name:'Solo abrió', n:fams.reduce((a,f)=>a+f.solo,0), color:'var(--c3)'},
+      {name:'Sin interacción', n:fams.reduce((a,f)=>a+f.sin,0), color:'var(--muted-bar)'},
+      {name:'Rebotó', n:fams.reduce((a,f)=>a+f.rebotaron,0), color:'var(--bad)'}]);
+
+    const tb=$('tabla'); tb.replaceChildren();
+    mails.forEach(m=>{ const tr=el('tr'); [m.mail,fi(m.enviados),fi(m.abrieron),fp(m.pa),fi(m.clickearon),fp(m.pc),fi(m.rebotes),fd(m.ultimo)].forEach(v=>tr.appendChild(el('td',null,v))); tb.appendChild(tr); });
+    const tr=el('tr',{class:'tot'}); ['Total',fi(env),fi(ab),fp(pct(ab,env)),fi(ck),fp(pct(ck,env)),fi(rb),''].forEach(v=>tr.appendChild(el('td',null,v))); tb.appendChild(tr);
+
+    if(actualizado) $('fuente').textContent = 'Fuente: planilla «Mail Automatizado AC» (EnvíaloSimple). '+actualizado+'. Se lee en vivo cada vez que se abre esta página.';
+  }
+
+  const prox=$('proximos'); (CFG.PROXIMOS||[]).forEach(p=>{ const li=el('li'); li.append(el('span',{class:'tag'},'Próximamente'), el('b',null,p)); prox.appendChild(li); });
+  if(!(CFG.PROXIMOS||[]).length) prox.closest('.next').hidden=true;
+
+  async function load(){
+    try{
+      const [res, fam] = await Promise.all([getCSV(CFG.CSV_RESUMEN), getCSV(CFG.CSV_FAMILIAS)]);
+      // Resumen
+      const h=res[0];
+      const I={mail:idx(h,'mail'), env:idx(h,'enviados'), ab:idx(h,'clientes que abrieron'), ck:idx(h,'clientes que clickearon'),
+               rb:idx(h,'rebotes'), p1:idx(h,'primer'), p2:idx(h,'último','ultimo')};
+      if(I.mail<0||I.env<0||I.ab<0||I.ck<0) throw new Error('La pestaña Resumen no tiene las columnas esperadas.');
+      const mails = res.slice(1).filter(r=>/^mail\s/i.test((r[I.mail]||'').trim())).map(r=>{
+        const m={mail:r[I.mail].trim(), enviados:int(r[I.env]), abrieron:int(r[I.ab]), clickearon:int(r[I.ck]), rebotes:I.rb>=0?int(r[I.rb]):0,
+                 primer:I.p1>=0?toISO(r[I.p1]):'', ultimo:I.p2>=0?toISO(r[I.p2]):''};
+        m.pa=pct(m.abrieron,m.enviados); m.pc=pct(m.clickearon,m.enviados); return m; });
+      const act = res.map(r=>(r[0]||'').trim()).find(s=>/^actualizado/i.test(s)) || '';
+      // Familias
+      const fh=fam[0];
+      const F={fam:idx(fh,'familia'), cli:idx(fh,'clientes'), ab:idx(fh,'abrieron'), ck:idx(fh,'clickearon'), solo:idx(fh,'solo'), sin:idx(fh,'sin'), reb:idx(fh,'rebotaron')};
+      if(F.fam<0||F.cli<0) throw new Error('La pestaña Web_Familias no tiene las columnas esperadas.');
+      const fams = fam.slice(1).filter(r=>(r[F.fam]||'').trim() && int(r[F.cli])>0).map(r=>{
+        const f={familia:title(r[F.fam].trim()), clientes:int(r[F.cli]), abrieron:int(r[F.ab]), clickearon:int(r[F.ck]),
+                 solo:int(r[F.solo]), sin:int(r[F.sin]), rebotaron:int(r[F.reb])};
+        f.pa=pct(f.abrieron,f.clientes); f.pc=pct(f.clickearon,f.clientes); return f; }).sort((a,b)=>b.clientes-a.clientes);
+      if(!mails.length) throw new Error('La pestaña Resumen no tiene filas de mails.');
+      STATE={mails,fams,actualizado:act};
+      render();
+    }catch(e){
+      const lead=$('lead'); lead.replaceChildren(el('span',{class:'err'},'No se pudieron leer los datos de la planilla ('+e.message+'). Revisá que las pestañas sigan publicadas en la web.'));
+    }
+  }
+
+  let t; window.addEventListener('resize', ()=>{ clearTimeout(t); t=setTimeout(render,150); });
+  window.addEventListener('beforeprint', ()=>{ document.querySelectorAll('details').forEach(d=>d.open=true); render(); });
+  window.addEventListener('afterprint', render);
+  if(window.matchMedia) window.matchMedia('print').addEventListener('change', render);
+  $('btn-pdf').addEventListener('click', ()=>window.print());
+  load();
+})();
+</script>
+</body>
+</html>
