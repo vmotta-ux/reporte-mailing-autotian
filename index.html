@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailing automatizado · Postventa BYD Autotian</title>
+<meta name="robots" content="noindex, nofollow">
+<script>
+  // =================== CONFIGURACIÓN ===================
+  window.REPORTE_CONFIG = {
+    // URL de la aplicación web de Apps Script (termina en /exec)
+    API_URL: "https://script.google.com/macros/s/AKfycbwNm2ABd3rE45KZf3b7Ra15VmLpSPvIOnst2SshOx6camyzR0snxtaOi1NBBcCQqhKe/exec",
+    // ID de cliente OAuth de Google (el mismo que en Code.gs)
+    CLIENT_ID: "373422796123-rfsun3l7rfvis4llmklb7l85jnumhtq2.apps.googleusercontent.com"
+  };
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{
+    --fg:#1d1d1f; --muted:#6b6b70; --line:#e4e4e7; --panel:#fafafa; --bg:#fff;
+    --c1:#2F6FDE; --c2:#E8853A; --soft:#EEF3FD; --good:#1F9D55;
+    --n0:#C9CDD3; --n1:#F2B880; --n2:#8FB0EE; --n3:#1F9D55;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:20px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;margin:0}
+  .sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+  .upd{color:var(--muted);font-size:12px;margin:2px 0 0}
+  .btn{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .lead{font-size:19px;margin:0;max-width:62ch}
+  .lead b{font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .kl{font-size:13px;color:var(--muted);font-weight:600}
+  .kv{font-family:Georgia,serif;font-size:34px;margin:2px 0;font-variant-numeric:tabular-nums}
+  .kn{font-size:12.5px;color:var(--muted)}
+  .kpis .card.first{background:var(--soft);border-color:#cddcf8}
+  h2{font-size:18px;font-weight:700;margin:0 0 4px}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .mails{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .mail{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative}
+  .mail.best{border:2px solid var(--good)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--good);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+  .badge.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600}
+  .mname{font-weight:700;font-size:16px}
+  .mdesc{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .metric{margin:8px 0}
+  .mrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .mlabel{font-size:13px}
+  .mpct{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .mnum{font-size:12px;color:var(--muted)}
+  .bar{height:8px;background:#e9e9ee;border-radius:99px;overflow:hidden;margin-top:3px}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .env{font-size:12.5px;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  .callout{margin-top:14px;font-size:15px;background:var(--bg);border-left:4px solid var(--good);padding:8px 12px;border-radius:4px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  .models{display:flex;flex-direction:column;gap:10px}
+  .model{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+  .model .name{font-weight:600;font-size:14px}
+  .model .name small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+  .model .bars{display:flex;flex-direction:column;gap:4px}
+  .hb{display:flex;align-items:center;gap:8px}
+  .hb .track{flex:1;height:12px;background:#e9e9ee;border-radius:99px;overflow:hidden}
+  .hb .track i{display:block;height:100%;border-radius:99px}
+  .hb span{font-size:13px;font-weight:700;width:58px;text-align:right;font-variant-numeric:tabular-nums}
+  .model.topm .name{color:var(--good)}
+  .model.soon{opacity:.75}
+  .model.soon .track{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#f7f7f7 6px,#f7f7f7 12px)}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .lvl{border-radius:10px;padding:14px;border:1px solid var(--line);background:var(--bg)}
+  .lvl .ln{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+  .lvl .lr{font-size:12px;color:var(--muted)}
+  .lvl .lp{font-family:Georgia,serif;font-size:30px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+  .lvl .lc{font-size:12.5px;color:var(--muted)}
+  .stack{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+  .stack i{display:block;height:100%}
+  .how{font-size:13.5px;color:var(--muted);margin:0;padding-left:1.2em;line-height:1.6}
+  .err{color:#C0392B}
+  main{display:contents} main[hidden],[hidden]{display:none!important}
+  .login{max-width:440px;margin:60px auto;text-align:center}
+  .login h2{font-size:20px;margin-bottom:6px}
+  .login p{color:var(--muted);font-size:14px}
+  .login p.err{color:#C0392B}
+  #login-btn{display:flex;justify-content:center;margin:20px 0 10px}
+  .user{font-size:12px;color:var(--muted);text-align:right}
+  .user button{margin-left:8px}
+  .muted{color:var(--muted)}
+
+  /* ====== PDF A4 ====== */
+  @page{size:A4;margin:10mm 11mm}
+  @media print{
+    body{font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .wrap{max-width:none;padding:0;gap:5px}
+    .btn,.user{display:none!important}
+    h1{font-size:16pt} .sub{font-size:8.5pt;margin-top:1px} .upd{font-size:7pt}
+    .lead{font-size:10pt}
+    .kpis{grid-template-columns:repeat(4,1fr);gap:6px}
+    .card{padding:6px 10px;border-radius:7px;break-inside:avoid}
+    .kl{font-size:7.5pt} .kv{font-size:16pt;margin:0} .kn{font-size:6.8pt}
+    h2{font-size:10.5pt;margin-bottom:1px} .hint{font-size:7.5pt;margin-bottom:5px}
+    .mails{grid-template-columns:repeat(3,1fr);gap:6px}
+    .mail{padding:6px 8px} .badge{font-size:6pt;padding:1px 6px;margin:0;position:absolute;top:5px;right:6px}
+    .mname{font-size:9.5pt} .mdesc{font-size:7.5pt;margin-bottom:3px}
+    .metric{margin:3px 0} .mlabel{font-size:7.5pt} .mpct{font-size:12pt} .mnum{font-size:6.5pt} .bar{height:5px}
+    .env{font-size:7pt;margin-top:3px;padding-top:3px}
+    .callout{font-size:8pt;margin-top:4px;padding:3px 8px}
+    .legend{font-size:7pt;margin-bottom:3px}
+    .models{gap:2px} .model{grid-template-columns:165px 1fr;gap:8px}
+    .model .name{font-size:8pt} .model .name small{font-size:6.5pt}
+    .hb .track{height:6px} .hb span{font-size:7.5pt;width:42px} .model .bars{gap:1px}
+    .levels{grid-template-columns:repeat(4,1fr);gap:6px}
+    .lvl{padding:6px 8px} .lvl .ln{font-size:8.5pt} .lvl .lr,.lvl .lc{font-size:7pt} .lvl .lp{font-size:15pt;margin-top:1px}
+    .stack{height:8px;margin:6px 0 2px}
+    .how{font-size:6.8pt;line-height:1.3;margin:0;columns:2;column-gap:18px}
+    .stack{display:none}
+    .model .name small{display:inline;margin-left:4px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Mailing automatizado · Postventa BYD Autotian</h1>
+      <p class="sub">Cómo responden nuestros clientes a los mails automáticos que les enviamos.</p>
+      <p class="upd" id="upd"></p>
+    </div>
+    <div class="user" id="userbox" hidden>
+      <div><span id="user-email"></span><button class="btn" id="btn-salir" type="button">Salir</button></div>
+      <div style="margin-top:8px"><button class="btn" id="btn-pdf" type="button">Descargar PDF (A4)</button></div>
+    </div>
+  </header>
+
+  <section class="card login" id="login" hidden>
+    <h2>Ingresá con tu cuenta de la empresa</h2>
+    <p>Este reporte es interno. Usá tu cuenta de Google corporativa para verlo.</p>
+    <div id="login-btn"></div>
+    <p class="err" id="login-msg" hidden></p>
+  </section>
+
+  <main id="report" hidden>
+
+  <p class="lead" id="lead"><span class="muted">Cargando datos…</span></p>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card" id="por-mail">
+    <h2>Los 3 mails del circuito</h2>
+    <p class="hint">De todos los mails enviados de cada tipo: qué porcentaje se abrió y qué porcentaje recibió un clic.</p>
+    <div class="mails" id="mails"></div>
+    <div class="callout" id="callout-mail" hidden></div>
+  </section>
+
+  <section class="card" id="por-modelo">
+    <h2>Mail 1 (bienvenida): ¿qué modelo se abre más?</h2>
+    <p class="hint">El Mail 1 se envía con contenido distinto según el modelo del cliente. Ordenados del que más se abre al que menos.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Se abrió</span><span><i class="sw" style="background:var(--c2)"></i>Recibió un clic</span></div>
+    <div class="models" id="models"></div>
+    <div class="callout" id="callout-modelo" hidden></div>
+  </section>
+
+  <section class="card" id="puntaje">
+    <h2>Puntaje de los clientes</h2>
+    <p class="hint" id="puntaje-hint">Cada cliente suma puntos cuando interactúa con los mails.</p>
+    <div class="levels" id="levels"></div>
+    <div class="stack" id="stack"></div>
+    <div class="callout" id="callout-puntaje" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>¿Cómo leer este reporte?</h2>
+    <ul class="how">
+      <li><b>Se abrió</b>: de cada 100 mails enviados, cuántos abrió el cliente.</li>
+      <li><b>Recibió un clic</b>: de cada 100 mails enviados, en cuántos el cliente hizo clic en algún botón o link.</li>
+      <li>Los porcentajes están arriba y en grande; el número chico debajo es la cantidad real.</li>
+      <li><b>Pocos envíos</b>: cuando un modelo recibió menos de 10 mails, su porcentaje todavía puede cambiar mucho.</li>
+      <li>Las aperturas son aproximadas: algunos correos (como Gmail) cargan las imágenes solos y eso puede contar como apertura.</li>
+    </ul>
+  </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const fp = v => Number(v).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' %';
+  const fi = v => Number(v).toLocaleString('es-AR');
+  function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function bar(pctv, color){ const b=el('div','bar'); const i=el('i'); i.style.width=Math.min(100,pctv)+'%'; i.style.background=color; b.appendChild(i); return b; }
+
+  function render(d){
+    const T = d.totales;
+    $('upd').textContent = d.actualizado ? 'Datos actualizados: ' + d.actualizado : '';
+
+    // Frase principal (atemporal, en lenguaje simple)
+    const lead=$('lead'); lead.replaceChildren(
+      'De cada 100 mails que enviamos, ', el('b',null, Math.round(T.pctAbiertos)+' se abren'),
+      ' y ', el('b',null, Math.round(T.pctCliqueados)+' reciben un clic'), '.');
+
+    // Indicadores
+    const k=$('kpis'); k.replaceChildren();
+    [['Clientes impactados', fi(T.clientes), 'suscriptos que recibieron algún mail', 'first'],
+     ['Mails abiertos', fp(T.pctAbiertos), fi(T.abrieron)+' de '+fi(T.enviados)+' mails enviados'],
+     ['Mails con clic', fp(T.pctCliqueados), fi(T.cliquearon)+' de '+fi(T.enviados)+' mails enviados'],
+     ['Clientes que respondieron', fp(T.pctClientesConPuntos), fi(T.clientesConPuntos)+' de '+fi(T.clientes)+' abrieron o hicieron clic']
+    ].forEach(([l,v,n,cls])=>{ const c=el('div','card'+(cls?' '+cls:'')); c.append(el('div','kl',l), el('div','kv',v), el('div','kn',n)); k.appendChild(c); });
+
+    // Los 3 mails
+    const ms=$('mails'); ms.replaceChildren();
+    d.mails.forEach(m=>{
+      const top = m.numero===d.masAbierto;
+      const c=el('div','mail'+(top?' best':''));
+      if(top) c.appendChild(el('span','badge','★ El que más se abre'));
+      c.append(el('div','mname',m.nombre), el('div','mdesc',m.descripcion));
+      [['Se abrió',m.pctAbiertos,m.abrieron,'var(--c1)'],['Recibió un clic',m.pctCliqueados,m.cliquearon,'var(--c2)']].forEach(([l,p,n,col])=>{
+        const mt=el('div','metric'); const r=el('div','mrow'); r.append(el('span','mlabel',l), el('span','mpct',fp(p)));
+        mt.append(r, bar(p,col), el('div','mnum',fi(n)+' de '+fi(m.enviados))); c.appendChild(mt);
+      });
+      c.appendChild(el('div','env','Enviados: '+fi(m.enviados)));
+      ms.appendChild(c);
+    });
+    const best=d.mails.find(m=>m.numero===d.masAbierto);
+    if(best){ const co=$('callout-mail'); co.replaceChildren('El mail que más se abre es el ', el('b',null,best.nombre+' – '+best.descripcion), ': '+fp(best.pctAbiertos)+' de sus envíos se abrió.'); co.hidden=false; }
+
+    // Mail 1 por modelo
+    const md=$('models'); md.replaceChildren();
+    const maxP = Math.max(1, ...d.modelos.map(m=>m.pctAbiertos));
+    d.modelos.forEach(m=>{
+      const row=el('div','model'+(m.modelo===d.modeloTop?' topm':''));
+      const nm=el('div','name', (m.modelo===d.modeloTop?'★ ':'')+m.modelo);
+      nm.appendChild(el('small',null, fi(m.enviados)+' enviados'+(m.pocosEnvios?' · pocos envíos':'')));
+      const bs=el('div','bars');
+      [[m.pctAbiertos,'var(--c1)'],[m.pctCliqueados,'var(--c2)']].forEach(([p,col])=>{
+        const hb=el('div','hb'); const tr=el('div','track'); const i=el('i'); i.style.width=(p/maxP*100)+'%'; i.style.background=col; tr.appendChild(i);
+        hb.append(tr, el('span',null,fp(p))); bs.appendChild(hb);
+      });
+      row.append(nm,bs); md.appendChild(row);
+    });
+    (d.proximos||[]).forEach(p=>{
+      const row=el('div','model soon'); const nm=el('div','name',p); nm.appendChild(el('small',null,'Próximamente'));
+      const bs=el('div','bars'); const hb=el('div','hb'); const tr=el('div','track'); hb.append(tr, el('span','muted','—')); bs.appendChild(hb);
+      row.append(nm,bs); md.appendChild(row);
+    });
+    const tm=d.modelos.find(m=>m.modelo===d.modeloTop);
+    if(tm){ const co=$('callout-modelo'); co.replaceChildren('El modelo cuyo mail se abre más es ', el('b',null,tm.modelo), ': '+fp(tm.pctAbiertos)+' de sus envíos se abrió.'); co.hidden=false; }
+
+    // Puntaje
+    const P=d.puntaje;
+    $('puntaje-hint').textContent = 'Cada vez que un cliente abre un mail suma '+P.puntosApertura+' puntos, y cada clic suma '+P.puntosClic+' puntos más. Según el total, cada cliente queda en un nivel.';
+    const colors=['var(--n0)','var(--n1)','var(--n2)','var(--n3)'];
+    const lv=$('levels'); lv.replaceChildren(); const st=$('stack'); st.replaceChildren();
+    P.niveles.forEach((n,i)=>{
+      const c=el('div','lvl'); const ln=el('div','ln'); const sw=el('i','sw'); sw.style.background=colors[i%4]; ln.append(sw, n.nombre);
+      const rango = n.hasta===null ? n.desde+' puntos o más' : (n.desde===0 && n.hasta===1 ? '0 puntos' : n.desde+' a '+(n.hasta-1)+' puntos');
+      c.append(ln, el('div','lr',rango), el('div','lp',fp(n.pct)), el('div','lc',fi(n.clientes)+' clientes'));
+      lv.appendChild(c);
+      const s=el('i'); s.style.width=n.pct+'%'; s.style.background=colors[i%4]; st.appendChild(s);
+    });
+    const co=$('callout-puntaje');
+    if(P.clientesConMaximo){
+      co.replaceChildren(el('b',null, fi(P.clientesConMaximo)+(P.clientesConMaximo===1?' cliente tiene':' clientes tienen')+' el puntaje más alto'), ': '+fi(P.maximo)+' puntos.');
+      co.hidden=false;
+    }
+  }
+
+  function fail(e){ $('lead').replaceChildren(el('span','err','No se pudieron cargar los datos ('+(e && e.message ? e.message : e)+').')); }
+
+  // ---------- Ingreso con Google + datos ----------
+  const CFG = window.REPORTE_CONFIG;
+  const KEY = 'rp_token';
+  function payload(tok){ try{ return JSON.parse(decodeURIComponent(escape(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ return null; } }
+  function guardado(){ try{ const t=sessionStorage.getItem(KEY); const p=t&&payload(t); return (p && p.exp*1000 > Date.now()+60000) ? t : null; }catch(e){ return null; } }
+  function mostrarLogin(msg){
+    $('report').hidden=true; $('userbox').hidden=true; $('login').hidden=false;
+    const m=$('login-msg'); m.hidden=!msg; m.textContent=msg||'';
+    const btn=$('login-btn');
+    const pintar=()=>{ btn.replaceChildren(); google.accounts.id.renderButton(btn,{theme:'outline',size:'large',text:'signin_with',locale:'es'}); };
+    if(window.google && google.accounts && google.accounts.id) pintar(); else window.addEventListener('load', ()=>{ initGIS(); pintar(); }, {once:true});
+  }
+  let gisListo=false;
+  function initGIS(){ if(gisListo || !(window.google && google.accounts && google.accounts.id)) return; gisListo=true;
+    google.accounts.id.initialize({client_id:CFG.CLIENT_ID, callback:r=>{ try{ sessionStorage.setItem(KEY,r.credential); }catch(e){} cargar(r.credential); }, ux_mode:'popup'}); }
+  async function cargar(token){
+    $('login').hidden=true; $('report').hidden=false; $('lead').replaceChildren(el('span','muted','Cargando datos…'));
+    try{
+      const r = await fetch(CFG.API_URL + '?token=' + encodeURIComponent(token), {cache:'no-store'});
+      const d = await r.json();
+      if(d.error){ try{ sessionStorage.removeItem(KEY); }catch(e){}
+        return mostrarLogin(d.error==='acceso' ? d.mensaje+' Probá con tu cuenta de la empresa.' : (d.error==='sesion' ? '' : 'No se pudieron cargar los datos: '+d.mensaje)); }
+      $('user-email').textContent = d.usuario || ''; $('userbox').hidden=false;
+      render(d);
+    }catch(e){ fail(e); }
+  }
+  $('btn-salir').addEventListener('click', ()=>{ try{ sessionStorage.removeItem(KEY); }catch(e){} if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); mostrarLogin(''); });
+  $('btn-pdf').addEventListener('click', ()=>window.print());
+  window.addEventListener('load', initGIS);
+  const t0 = guardado();
+  if(t0) cargar(t0); else { initGIS(); mostrarLogin(''); }
+})();
+</script>
+</body>
+</html>
