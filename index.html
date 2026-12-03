@@ -176,7 +176,7 @@
       <li><b>Se abrió</b>: de cada 100 mails enviados, cuántos abrió el cliente.</li>
       <li><b>Recibió un clic</b>: de cada 100 mails enviados, en cuántos el cliente hizo clic en algún botón o link.</li>
       <li>Los porcentajes están arriba y en grande; el número chico debajo es la cantidad real.</li>
-      <li><b>Pocos envíos</b>: cuando un modelo recibió menos de 10 mails, su porcentaje todavía puede cambiar mucho.</li>
+      <li><b>Pocos envíos</b>: cuando un modelo recibió menos de 10 mails, su porcentaje todavía puede cambiar mucho. <b>Sin envíos todavía</b>: el mail ya está activo pero aún no se mandó a ningún cliente.</li>
       <li>Las aperturas son aproximadas: algunos correos (como Gmail) cargan las imágenes solos y eso puede contar como apertura.</li>
     </ul>
   </section>
@@ -229,6 +229,11 @@
     const md=$('models'); md.replaceChildren();
     const maxP = Math.max(1, ...d.modelos.map(m=>m.pctAbiertos));
     d.modelos.forEach(m=>{
+      if(m.sinEnvios){
+        const row=el('div','model soon'); const nm=el('div','name',m.modelo); nm.appendChild(el('small',null,'Sin envíos todavía'));
+        const bs=el('div','bars'); const hb=el('div','hb'); hb.append(el('div','track'), el('span','muted','—')); bs.appendChild(hb);
+        row.append(nm,bs); md.appendChild(row); return;
+      }
       const row=el('div','model'+(m.modelo===d.modeloTop?' topm':''));
       const nm=el('div','name', (m.modelo===d.modeloTop?'★ ':'')+m.modelo);
       nm.appendChild(el('small',null, fi(m.enviados)+' enviados'+(m.pocosEnvios?' · pocos envíos':'')));
