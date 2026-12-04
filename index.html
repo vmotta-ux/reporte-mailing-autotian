@@ -89,34 +89,6 @@
   .user button{margin-left:8px}
   .muted{color:var(--muted)}
 
-  /* ====== Ranking mensual ====== */
-  .meses{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-  .meses button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-  .meses button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:600}
-  .rk-resumen{font-size:14px;margin:0 0 4px}
-  .rk-nota{font-size:12.5px;color:var(--muted);margin:0 0 14px}
-  .rk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
-  .rk-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
-  .rk-box h3{font-size:15px;margin:0 0 2px}
-  .rk-box p.hint{margin-bottom:10px}
-  .rk-tabla{width:100%;border-collapse:collapse;font-size:13px}
-  .rk-tabla th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
-  .rk-tabla td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
-  .rk-tabla td.n{font-variant-numeric:tabular-nums;color:var(--muted);width:24px}
-  .rk-tabla td small{color:var(--muted);font-size:12px}
-  .rk-tabla .cli{font-weight:600}
-  .rk-tabla .cli small{display:block;font-weight:400;word-break:break-all}
-  .chips{display:flex;gap:3px;flex-wrap:wrap}
-  .chip{font-size:11px;border-radius:5px;padding:1px 6px;white-space:nowrap;border:1px solid transparent}
-  .chip.clic{background:#DDF3E6;color:#14683A}
-  .chip.abrio{background:var(--soft);color:#1E4FA8}
-  .chip.noabrio{background:#F0F0F2;color:#6b6b70}
-  .chip.reboto{background:#FBE3E3;color:#A12B2B}
-  .chip.pend{border:1px dashed var(--line);color:var(--muted)}
-  .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}
-  .rk-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .rk-vacio{font-size:13px;color:var(--muted);margin:6px 0}
-
   /* ====== PDF A4 ====== */
   @page{size:A4;margin:10mm 11mm}
   @media print{
@@ -145,7 +117,6 @@
     .how{font-size:6.8pt;line-height:1.3;margin:0;columns:2;column-gap:18px}
     .stack{display:none}
     .model .name small{display:inline;margin-left:4px}
-    #ranking{display:none!important}
   }
 </style>
 </head>
@@ -199,32 +170,6 @@
     <div class="callout" id="callout-puntaje" hidden></div>
   </section>
 
-  <section class="card" id="ranking" hidden>
-    <h2>Ranking de clientes del mes</h2>
-    <p class="hint">Cada cliente aparece en el mes en que recibió el Mail 1 (bienvenida). El circuito dura unos 30 días: Mail 1 a las 48 hs de la entrega, Mail 2 a los 15 días y Mail 3 a los 28 días.</p>
-    <div class="meses" id="rk-meses" role="group" aria-label="Mes"></div>
-    <p class="rk-resumen" id="rk-resumen"></p>
-    <p class="rk-nota" id="rk-nota"></p>
-    <div class="rk-grid">
-      <div class="rk-box" id="rk-interesados">
-        <h3>Los que más abren</h3>
-        <p class="hint">Para hablarles por privado y ofrecerles algo. Ordenados por cuántos de los 3 mails abrieron, y después por clics.</p>
-        <div id="rk-interesados-lista"></div>
-      </div>
-      <div class="rk-box" id="rk-nunca">
-        <h3>Nunca abrieron un mail</h3>
-        <p class="hint">Para preguntarles cómo están. Primero los que ya recibieron los 3 mails.</p>
-        <div id="rk-nunca-lista"></div>
-      </div>
-    </div>
-    <div class="rk-box" id="rk-rebotes" style="margin-top:14px" hidden>
-      <h3>Mails que no se pudieron entregar</h3>
-      <p class="hint">Calidad recibe un aviso por mail con cada rebote nuevo.</p>
-      <div id="rk-rebotes-lista"></div>
-    </div>
-    <div class="rk-acciones"><button class="btn" id="rk-csv" type="button">Descargar la lista del mes (CSV)</button></div>
-  </section>
-
   <section class="card">
     <h2>¿Cómo leer este reporte?</h2>
     <ul class="how">
@@ -232,7 +177,7 @@
       <li><b>Recibió un clic</b>: de cada 100 mails enviados, en cuántos el cliente hizo clic en algún botón o link.</li>
       <li>Los porcentajes están arriba y en grande; el número chico debajo es la cantidad real.</li>
       <li><b>Pocos envíos</b>: cuando un modelo recibió menos de 10 mails, su porcentaje todavía puede cambiar mucho. <b>Sin envíos todavía</b>: el mail ya está activo pero aún no se mandó a ningún cliente.</li>
-      <li>Las aperturas son aproximadas: algunos correos (como Gmail) cargan las imágenes solos y eso puede contar como apertura. Por eso «Nunca abrieron» es un dato más firme que «Los que más abren».</li>
+      <li>Las aperturas son aproximadas: algunos correos (como Gmail) cargan las imágenes solos y eso puede contar como apertura.</li>
     </ul>
   </section>
   </main>
@@ -326,77 +271,6 @@
     }
   }
 
-  // ---------- Ranking mensual (solo llega para las cuentas habilitadas) ----------
-  const CHIP = {'Clic':'clic','Abrió':'abrio','No abrió':'noabrio','Rebotó':'reboto'};
-  let rkMeses = [], rkMes = null;
-  function chips(mails){
-    const c=el('div','chips');
-    mails.forEach((m,i)=>{ const t=m||'Pendiente'; const x=el('span','chip '+(CHIP[m]||'pend'),'M'+(i+1)+' '+t); x.title='Mail '+(i+1)+': '+t; c.appendChild(x); });
-    return c;
-  }
-  function celdaCliente(x){ const td=el('td','cli',x.nombre||'(sin nombre)'); td.appendChild(el('small',null,[x.modelo,x.email].filter(Boolean).join(' · '))); return td; }
-  function celdaChips(x){ const td=el('td'); td.appendChild(chips(x.mails)); return td; }
-  function tabla(lista, columnas, filaFn, max){
-    const cont=el('div');
-    if(!lista.length){ cont.appendChild(el('p','rk-vacio','Nadie en este mes.')); return cont; }
-    const t=el('table','rk-tabla'); const th=el('tr'); columnas.forEach(c=>th.appendChild(el('th',null,c))); t.appendChild(th);
-    const filas=lista.map((x,i)=>{ const tr=filaFn(x,i); t.appendChild(tr); return tr; });
-    cont.appendChild(t);
-    if(lista.length>max){
-      const textoVer='Ver los '+fi(lista.length)+' clientes';
-      filas.slice(max).forEach(tr=>tr.hidden=true);
-      const b=el('button','btn',textoVer); b.type='button'; b.style.marginTop='8px';
-      b.addEventListener('click',()=>{ const ver=filas[max].hidden; filas.slice(max).forEach(tr=>tr.hidden=!ver); b.textContent=ver?'Ver menos':textoVer; });
-      cont.appendChild(b);
-    }
-    return cont;
-  }
-  function renderMes(m){
-    rkMes=m;
-    [...$('rk-meses').children].forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mes===m.mes)));
-    $('rk-resumen').replaceChildren(el('b',null,fi(m.clientes)+(m.clientes===1?' cliente':' clientes')), ' entraron al circuito en '+m.nombre+'. ',
-      el('b',null,fi(m.abrieron)), ' abrieron al menos un mail y ', el('b',null,fi(m.nuncaAbrieron.length)), ' todavía no abrieron ninguno.');
-    const faltan = m.clientes - m.conTresMails;
-    $('rk-nota').textContent = m.enCurso && faltan > 0
-      ? 'Mes en curso: '+fi(faltan)+(faltan===1?' cliente todavía no recibió':' clientes todavía no recibieron')+' los 3 mails, así que la lista puede cambiar.'
-      : 'Mes cerrado: el circuito ya terminó para estos clientes.';
-    $('rk-interesados-lista').replaceChildren(tabla(m.masInteresados, ['#','Cliente','Mails','Abrió'], (x,i)=>{
-      const tr=el('tr'); const a=el('td',null,x.abiertos+' de 3'); if(x.clics) a.appendChild(el('small',null,' · '+x.clics+' con clic'));
-      tr.append(el('td','n',String(i+1)), celdaCliente(x), celdaChips(x), a); return tr; }, 10));
-    $('rk-nunca-lista').replaceChildren(tabla(m.nuncaAbrieron, ['Cliente','Mails',''], x=>{
-      const tr=el('tr'); const tg=el('td'); tg.appendChild(el('span','tag', x.completo?'Recibió los 3':'En curso'));
-      tr.append(celdaCliente(x), celdaChips(x), tg); return tr; }, 10));
-    $('rk-rebotes').hidden = !m.rebotaron.length;
-    $('rk-rebotes-lista').replaceChildren(tabla(m.rebotaron, ['Cliente','Mails'], x=>{
-      const tr=el('tr'); tr.append(celdaCliente(x), celdaChips(x)); return tr; }, 10));
-  }
-  function renderRanking(d){
-    const sec=$('ranking');
-    rkMeses = (d.ranking && d.ranking.meses) || [];
-    if(!d.verRanking || !d.ranking){ sec.hidden=true; return; }
-    sec.hidden=false;
-    const bm=$('rk-meses'); bm.replaceChildren();
-    if(!rkMeses.length){
-      rkMes=null;
-      $('rk-resumen').textContent = d.ranking.aviso || 'Todavía no hay clientes con mes asignado.';
-      $('rk-nota').textContent=''; ['rk-interesados-lista','rk-nunca-lista'].forEach(id=>$(id).replaceChildren()); $('rk-rebotes').hidden=true;
-      return;
-    }
-    rkMeses.forEach(m=>{ const b=el('button',null,m.nombre); b.type='button'; b.dataset.mes=m.mes; b.addEventListener('click',()=>renderMes(m)); bm.appendChild(b); });
-    renderMes(rkMeses.find(m=>rkMes && m.mes===rkMes.mes) || rkMeses[0]);
-  }
-  function descargarCSV(){
-    if(!rkMes) return;
-    const q=v=>{ let t=String(v==null?'':v); if(/^[=+\-@]/.test(t)) t="'"+t; return '"'+t.replace(/"/g,'""')+'"'; };
-    const filas=[['Lista','Cliente','Email','Familia','Modelo','Fecha de entrega','Mail 1','Mail 2','Mail 3','Mails abiertos','Mails con clic']];
-    const sumar=(nombre,lista)=>lista.forEach(x=>filas.push([nombre,x.nombre,x.email,x.familia,x.modelo,x.entrega].concat(x.mails,[x.abiertos,x.clics])));
-    sumar('Los que más abren',rkMes.masInteresados); sumar('Nunca abrieron',rkMes.nuncaAbrieron); sumar('Rebotaron',rkMes.rebotaron);
-    const blob=new Blob(['﻿'+filas.map(f=>f.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ranking-mailing-'+rkMes.mes+'.csv'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  }
-  $('rk-csv').addEventListener('click', descargarCSV);
-
   function fail(e){ $('lead').replaceChildren(el('span','err','No se pudieron cargar los datos ('+(e && e.message ? e.message : e)+').')); }
 
   // ---------- Ingreso con Google + datos ----------
@@ -423,7 +297,6 @@
         return mostrarLogin(d.error==='acceso' ? d.mensaje+' Probá con tu cuenta de la empresa.' : (d.error==='sesion' ? '' : 'No se pudieron cargar los datos: '+d.mensaje)); }
       $('user-email').textContent = d.usuario || ''; $('userbox').hidden=false;
       render(d);
-      renderRanking(d);
     }catch(e){ fail(e); }
   }
   $('btn-salir').addEventListener('click', ()=>{ try{ sessionStorage.removeItem(KEY); }catch(e){} if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); mostrarLogin(''); });
